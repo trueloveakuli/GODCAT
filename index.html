@@ -776,5 +776,174 @@ Gold Old Dance · Coin Art Tosee
 
 </footer>
 
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // افکت نور طلایی پس‌زمینه
+  const style = document.createElement("style");
+  style.textContent = `
+    body {
+      overflow-x: hidden;
+    }
+
+    header {
+      transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+      background: rgba(10,10,10,0.96);
+      box-shadow: 0 4px 25px rgba(212,175,55,0.15);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .coin {
+      transition: transform 0.5s ease;
+      cursor: pointer;
+    }
+
+    .coin:hover {
+      transform: rotateY(180deg) scale(1.08);
+    }
+
+    .gold-glow {
+      text-shadow: 0 0 15px rgba(212,175,55,0.5);
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: #d4af37;
+      z-index: 99999;
+      box-shadow: 0 0 10px #d4af37;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      padding: 7px 12px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    @media(max-width:750px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #101010;
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+        border-bottom: 1px solid #d4af37;
+      }
+
+      header nav.open {
+        display: flex;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // نوار پیشرفت صفحه
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  document.body.appendChild(progress);
+
+  window.addEventListener("scroll", function () {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = total > 0
+      ? (window.scrollY / total) * 100
+      : 0;
+
+    progress.style.width = percent + "%";
+
+    const header = document.querySelector("header");
+    if (header) {
+      header.classList.toggle("scrolled", window.scrollY > 50);
+    }
+  });
+
+  // نمایش تدریجی بخش‌های سایت
+  const elements = document.querySelectorAll(
+    "section, .card, .coin-showcase, .section-title, .about-text"
+  );
+
+  elements.forEach(function (element) {
+    element.classList.add("reveal");
+  });
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  elements.forEach(function (element) {
+    observer.observe(element);
+  });
+
+  // درخشش عنوان اصلی
+  const title = document.querySelector(".hero h1");
+  if (title) {
+    title.classList.add("gold-glow");
+  }
+
+  // چرخش سکه با لمس یا کلیک
+  document.querySelectorAll(".coin").forEach(function (coin) {
+    coin.addEventListener("click", function () {
+      coin.style.transform = "rotateY(360deg)";
+      setTimeout(function () {
+        coin.style.transform = "";
+      }, 600);
+    });
+  });
+
+  // منوی موبایل
+  const header = document.querySelector("header");
+  const nav = header ? header.querySelector("nav") : null;
+
+  if (header && nav) {
+    const button = document.createElement("button");
+    button.className = "menu-toggle";
+    button.innerHTML = "☰";
+    button.setAttribute("aria-label", "باز کردن منو");
+
+    header.insertBefore(button, nav);
+
+    button.addEventListener("click", function () {
+      nav.classList.toggle("open");
+      button.innerHTML = nav.classList.contains("open") ? "✕" : "☰";
+    });
+  }
+
+  console.log("GODCAT is alive!");
+});
+</script>
 </body>
 </html>
