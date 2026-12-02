@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GODCAT | هنر کهن، ارزش بی‌نهایت</title>
+
+<meta name="description" content="GODCAT؛ رقص کهن طلا، هنر سکه طوسی. تلفیقی از هنر، اصالت، تاریخ و زیبایی.">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --black: #090909;
+    --dark: #11100e;
+    --gold: #d4af63;
+    --light-gold: #f1d99a;
+    --white: #f5f0e5;
+    --gray: #999184;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(9,9,9,0.94);
+    border-bottom: 1px solid rgba(212,175,99,0.25);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 4px;
+    direction: ltr;
+}
+
+.logo span {
+    color: var(--white);
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+nav a {
+    color: #c9c1b3;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 140px 20px 80px;
+    position: relative;
+    background:
+    radial-gradient(ellipse at center, #292013 0%, #11100e 35%, #090909 75%);
+}
+
+.infinity {
+    font-size: 100px;
+    color: var(--gold);
+    line-height: 1.2;
+    text-shadow: 0 0 35px rgba(212,175,99,.4);
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 12vw, 105px);
+    letter-spacing: 12px;
+    color: var(--gold);
+    direction: ltr;
+    font-weight: 800;
+    text-shadow: 0 5px 35px rgba(212,175,99,.18);
+}
+
+.hero h2 {
+    font-size: 21px;
+    font-weight: 400;
+    margin-top: 20px;
+    color: var(--white);
+}
+
+.hero p {
+    color: var(--gray);
+    margin-top: 15px;
+    font-size: 14px;
+    max-width: 550px;
+    line-height: 2.5;
+}
+
+.gold-line {
+    width: 90px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px auto;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 35px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    margin-top: 30px;
+    transition: .4s;
+    font-size: 13px;
+}
+
+.button:hover {
+    background: var(--gold);
+    color: var(--black);
+    box-shadow: 0 0 25px rgba(212,175,99,.3);
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title h2 {
+    color: var(--gold);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.section-title p {
+    color: var(--gray);
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.about {
+    background: #100f0d;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    line-height: 3;
+    color: #c9c1b3;
+    font-size: 15px;
+}
+
+.about-content strong {
+    color: var(--gold);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg, #191713, #0d0c0a);
+    border: 1px solid rgba(212,175,99,.25);
+    padding: 45px 25px;
+    text-align: center;
+    transition: .4s;
+    min-height: 240px;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 35px rgba(212,175,99,.08);
+}
+
+.card-icon {
+    font-size: 42px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: var(--gold);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 2.4;
+}
+
+.heritage {
+    background:
+    radial-gradient(ellipse at center, #241b0e, #090909 75%);
+    text-align: center;
+}
+
+.heritage-box {
+    max-width: 850px;
+    margin: auto;
+    border: 1px solid rgba(212,175,99,.35);
+    padding: 55px 30px;
+    background: rgba(0,0,0,.25);
+}
+
+.heritage-box h2 {
+    font-size: 27px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.heritage-box p {
+    color: #c9c1b3;
+    line-height: 3;
+    font-size: 14px;
+}
+
+.brand-world {
+    text-align: center;
+    background: #100f0d;
+}
+
+.brand-world p {
+    max-width: 750px;
+    margin: auto;
+    color: var(--gray);
+    line-height: 3;
+    font-size: 14px;
+}
+
+.final-section {
+    text-align: center;
+    background: #090909;
+    padding: 100px 20px;
+}
+
+.final-section h2 {
+    font-size: 35px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.final-section p {
+    color: var(--gray);
+    line-height: 2.5;
+}
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(212,175,99,.2);
+    background: #080808;
+}
+
+footer .logo {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 2.5;
+}
+
+footer .slogan {
+    color: var(--gold);
+    direction: ltr;
+    margin-top: 10px;
+}
+
+@media(max-width: 768px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+        letter-spacing: 2px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        letter-spacing: 5px;
+    }
+
+    .infinity {
+        font-size: 75px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 25px;
+    }
+
+}
+
+@media(max-width: 380px) {
+
+    nav {
+        gap: 7px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="#home" class="logo">
+        GOD<span>CAT</span>
+    </a>
+
+    <nav>
+        <a href="#home">خانه</a>
+        <a href="#about">درباره ما</a>
+        <a href="#art">هنر سکه</a>
+        <a href="#heritage">میراث</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+    <div class="infinity">∞</div>
+
+    <h1>GODCAT</h1>
+
+    <div class="gold-line"></div>
+
+    <h2>هنر کهن، ارزش بی‌نهایت</h2>
+
+    <p>
+        جایی که اصالت تاریخ، هنر طلا و زیبایی در یک جهان
+        بی‌نهایت به هم می‌رسند.
+    </p>
+
+    <a href="#about" class="button">
+        ورود به جهان GODCAT
+    </a>
+
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="section-title">
+
+        <h2>داستان GODCAT</h2>
+
+        <p>فراتر از یک نام، آغاز یک جهان هنری</p>
+
+    </div>
+
+    <div class="about-content">
+
+        <p>
+            <strong>GODCAT</strong>
+            حاصل پیوند هنر، تاریخ، اصالت و نگاه متفاوت
+            به ارزش‌های ماندگار است.
+        </p>
+
+        <p>
+            ما به زیبایی‌هایی باور داریم که زمان نمی‌تواند
+            ارزش آن‌ها را از بین ببرد.
+            از درخشش طلا تا ظرافت هنر سکه،
+            هر جزئیات داستانی برای روایت دارد.
+        </p>
+
+        <p>
+            نماد بی‌نهایت در جهان ما یادآور پیوند گذشته،
+            حال و آینده است.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- WORLD -->
+
+<section id="art">
+
+    <div class="section-title">
+
+        <h2>جهان GODCAT</h2>
+
+        <p>سه عنصر، یک هویت</p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-icon">♾</div>
+
+            <h3>بی‌نهایت</h3>
+
+            <p>
+                نماد تداوم، جاودانگی و پیوند نسل‌ها
+                در جهان هنر و ارزش.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">◉</div>
+
+            <h3>هنر سکه</h3>
+
+            <p>
+                تلفیقی از زیبایی‌شناسی،
+                جزئیات هنری و ارزش تاریخی.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">♛</div>
+
+            <h3>اصالت</h3>
+
+            <p>
+                احترام به ریشه‌ها،
+                میراث فرهنگی و هنر ماندگار.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HERITAGE -->
+
+<section class="heritage" id="heritage">
+
+    <div class="heritage-box">
+
+        <h2>میراث پارسی</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            تاریخ ایران، سرشار از هنر، شکوه و نمادهایی است
+            که قرن‌ها در حافظه تمدن باقی مانده‌اند.
+        </p>
+
+        <p>
+            GODCAT با الهام از هنر و ظرافت تمدن کهن ایران،
+            به دنبال بازخوانی زیبایی در قالبی مدرن است.
+        </p>
+
+        <p>
+            هر سکه می‌تواند روایتی از زمان،
+            فرهنگ و هویت یک تمدن باشد.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- BRAND PHILOSOPHY -->
+
+<section class="brand-world">
+
+    <div class="section-title">
+
+        <h2>فلسفه ما</h2>
+
+        <p>Gold Old Dance · Coin Art Tosee</p>
+
+    </div>
+
+    <p>
+        رقص کهن طلا؛ هنر سکه طوسی.
+
+        <br>
+
+        ما به دنبال خلق پیوندی میان هنر کهن
+        و نگاه تازه به جهان امروز هستیم.
+
+        <br>
+
+        GODCAT داستانی است که پایان ندارد.
+    </p>
+
+</section>
+
+<!-- FINAL -->
+
+<div class="final-section">
+
+    <h2>GODCAT ∞</h2>
+
+    <p>
+        ارزش واقعی، در اصالت نهفته است.
+    </p>
+
+    <a href="#home" class="button">
+        بازگشت به آغاز
+    </a>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">GODCAT ∞</div>
+
+    <p>
+        هنر، اصالت و بی‌نهایت
+    </p>
+
+    <p class="slogan">
+        GOLD OLD DANCE · COIN ART TOSEE
+    </p>
+
+    <p>
+        © GODCAT 2026
+    </p>
+
+</footer>
+
+</body>
+</html>
