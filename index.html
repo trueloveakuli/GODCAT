@@ -654,6 +654,40 @@ font-size:10px;
     max-width:280px;
   }
 }
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:Arial,sans-serif;
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:3px;
+  direction:ltr;
+  color:var(--gold);
+}
+
+.logo img {
+  width:55px;
+  height:55px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 8px rgba(212,175,99,.25));
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+@media(max-width:750px) {
+  .logo {
+    font-size:19px;
+    gap:8px;
+  }
+
+  .logo img {
+    width:43px;
+    height:43px;
+  }
+}
 </style>
 </head>
 
@@ -661,8 +695,11 @@ font-size:10px;
 
 <header>
 
-<a href="#home" class="logo">GOD<span>CAT</span></a>
 
+<a href="#home" class="logo">
+  <img src="godcat-logo.webp" alt="GODCAT Logo">
+  <span>GODCAT</span>
+</a>
 <nav>
 <a href="#home">خانه</a>
 <a href="#heritage">میراث</a>
