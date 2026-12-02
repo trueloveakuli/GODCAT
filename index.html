@@ -629,6 +629,31 @@ font-size:10px;
 }
 }
 
+  .about-socials {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:35px;
+}
+
+.about-socials .button {
+  margin-top:0;
+  min-width:210px;
+  text-align:center;
+}
+
+@media(max-width:500px) {
+  .about-socials {
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .about-socials .button {
+    width:100%;
+    max-width:280px;
+  }
+}
 </style>
 </head>
 
