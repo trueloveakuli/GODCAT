@@ -688,6 +688,61 @@ font-size:10px;
     height:43px;
   }
 }
+/* GODCAT Numbers Section */
+
+.numbers {
+  position: relative;
+  padding: 100px 25px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%,
+    rgba(212,175,99,.12),
+    transparent 65%),
+    linear-gradient(180deg,#080807,#12100b,#080807);
+}
+
+.numbers-content {
+  max-width: 900px;
+  margin: 50px auto 0;
+  padding: 40px;
+  border: 1px solid rgba(212,175,99,.25);
+  background: rgba(15,13,9,.8);
+  box-shadow: 0 0 45px rgba(212,175,99,.06);
+  line-height: 2.7;
+  color: #d0c8b5;
+  text-align: justify;
+}
+
+.numbers h3 {
+  color: var(--gold);
+  font-size: 21px;
+  margin: 35px 0 15px;
+  text-align: right;
+}
+
+.numbers p {
+  line-height: 2.7;
+  margin-bottom: 22px;
+}
+
+.numbers .section-title h2 {
+  color: var(--gold);
+  text-shadow: 0 0 15px rgba(212,175,99,.2);
+}
+
+@media(max-width:600px) {
+  .numbers {
+    padding: 65px 18px;
+  }
+
+  .numbers-content {
+    padding: 25px 18px;
+  }
+
+  .numbers h3 {
+    font-size: 18px;
+  }
+}
 </style>
 </head>
 
