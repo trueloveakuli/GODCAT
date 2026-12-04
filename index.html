@@ -687,22 +687,26 @@ font-size:10px;
 <a href="#coins">هنر سکه</a>
 <a href="#about">درباره ما</a>
 </nav>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const SUPABASE_URL = " https://muuxwxqcjhhoyitowwvm.supabase.co ";
+const SUPABASE_URL = "https://muuxwxqcjhhoyitowwvm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4bnZu9VwNYRNX-eOJs3WUg_GgdaZlTT ";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-  supabaseClient.auth.getSession().then(({ data, error }) => {
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
   if (error) {
     console.error("GODCAT Connection Error:", error);
   } else {
     console.log("GODCAT Connected Successfully!");
   }
 });
+</script>
+    
 </script>
 </header>
 
